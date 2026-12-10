@@ -1,9 +1,9 @@
-This is e-upTeX, Version 3.141592653-p4.0.0-u1.28-220214-2.6 (utf8.uptex) (TeX Live 2022) (preloaded format=uplatex 2022.9.17)  18 NOV 2026 15:52
+This is e-upTeX, Version 3.141592653-p4.0.0-u1.28-220214-2.6 (utf8.uptex) (TeX Live 2022) (preloaded format=uplatex 2022.9.17)  10 DEC 2026 14:54
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**g:/マイドライブ/website/CV/CV
+**g:/マイドライブ/website/CV/CV.tex
 (g:/マイドライブ/website/CV/CV.tex
 pLaTeX2e <2021-11-15u04> (based on LaTeX2e <2022-06-01> patch level 5)
 L3 programming layer <2022-08-30> (c:/texlive/2022/texmf-dist/tex/generic/iftex/iftex.sty
@@ -1097,30 +1097,35 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 203.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 225.
+
+Overfull \hbox (17.1831pt too wide) in paragraph at lines 225--226
+[]\T1/lmss/bx/n/10 R. Ishizuka\T1/lmss/m/n/10 , J. Wal-dron, and S. Yoshikawa, ``\T1/lmss/m/sl/10 Bi-ra-tional de-scent of per-fec-toid pu-rity\T1/lmss/m/n/10 '', []arXiv:2612.10164[],
+ []
+
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 227.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 229.
+LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
+(Font)              No change on input line 231.
 
-Overfull \hbox (5.5008pt too wide) in paragraph at lines 229--230
+Overfull \hbox (5.5008pt too wide) in paragraph at lines 231--232
 []\T1/lmss/m/n/10 M. As-gharzadeh and \T1/lmss/bx/n/10 R. Ishizuka\T1/lmss/m/n/10 , ``\T1/lmss/m/sl/10 Ho-mo-log-i-cal de-tec-tion by per-fec-toid al-ge-bras\T1/lmss/m/n/10 '', []arXiv:2607.17801[],
  []
 
-LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
-(Font)              No change on input line 231.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 233.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 235.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 237.
+LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
+(Font)              No change on input line 239.
 
-Overfull \hbox (15.3499pt too wide) in paragraph at lines 237--238
+Overfull \hbox (15.3499pt too wide) in paragraph at lines 239--240
 []\T1/lmss/bx/n/10 R. Ishizuka \T1/lmss/m/n/10 and S. Yoshikawa, ``\T1/lmss/m/sl/10 A local-global cor-re-spon-dence for per-fec-toid pu-rity\T1/lmss/m/n/10 '', []arXiv:2604.25265[],
  []
 
-LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
-(Font)              No change on input line 239.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 241.
 [1
@@ -1132,13 +1137,13 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 245.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 247.
+LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
+(Font)              No change on input line 249.
 
-Overfull \hbox (29.48657pt too wide) in paragraph at lines 247--248
+Overfull \hbox (29.48657pt too wide) in paragraph at lines 249--250
 []\T1/lmss/bx/n/10 R. Ishizuka\T1/lmss/m/n/10 , ``\T1/lmss/m/sl/10 A higher al-ge-braic ap-proach to lift-ings of mod-ules over de-rived quo-tients\T1/lmss/m/n/10 '', []arXiv:2503.17964[],
  []
 
-LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
-(Font)              No change on input line 249.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 251.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
@@ -1148,9 +1153,7 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 257.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
-(Font)              No change on input line 275.
-LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
-(Font)              No change on input line 276.
+(Font)              No change on input line 259.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 277.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
@@ -1177,9 +1180,9 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 288.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 289.
-[2]
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 290.
+[2]
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 291.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
@@ -1222,9 +1225,9 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 310.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 311.
- [3]
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 312.
+ [3]
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 313.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
@@ -1233,6 +1236,10 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 315.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 316.
+LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
+(Font)              No change on input line 317.
+LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
+(Font)              No change on input line 318.
  [4] (./CV.aux)
 Package rerunfilecheck Info: File `CV.out' has not changed.
 (rerunfilecheck)             Checksum: 823A39F6E9ECA4CF39AF20DA9657A89F;739.
@@ -1241,12 +1248,12 @@ Package logreq Info: Writing requests to 'CV.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 30642 strings out of 475526
- 587882 string characters out of 5794121
+ 30616 strings out of 475526
+ 587235 string characters out of 5794121
  1375868 words of memory out of 5000000
- 51717 multiletter control sequences out of 15000+600000
+ 51691 multiletter control sequences out of 15000+600000
  572532 words of font info for 100 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 129i,12n,122p,704b,1763s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 129i,12n,122p,708b,1763s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on CV.dvi (4 pages, 60700 bytes).
+Output written on CV.dvi (4 pages, 61044 bytes).

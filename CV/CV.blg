@@ -1,0 +1,10 @@
+[0] Config.pm:306> INFO - This is Biber 2.18
+[5] Config.pm:309> INFO - Logfile is 'CV.blg'
+[282] biber-MSWIN32:340> INFO - === 
+[466] Biber.pm:418> INFO - Reading 'CV.bcf'
+[818] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[870] bbl.pm:654> INFO - Writing 'CV.bbl' with encoding 'ascii'
+[871] bbl.pm:655> INFO - Converting UTF-8 to TeX macros on output to .bbl
+[871] bbl.pm:757> INFO - Output to CV.bbl
+[886] Biber.pm:130> WARN - The file 'CV.bcf' does not contain any citations!
+[887] Biber.pm:132> INFO - WARNINGS: 1
