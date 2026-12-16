@@ -1,3 +1,31 @@
+:root {
+    color-scheme: light;
+    --page-background: #fff;
+    --page-text: #000;
+    --link-text: #212121;
+    --caption-text: #555;
+    --frame-border: #ccc;
+    --nav-background: #f1f1f1;
+    --nav-text: #333;
+    --nav-hover: #ddd;
+    --nav-active: #ccc;
+    background-color: var(--page-background);
+    color: var(--page-text);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-background: #181818;
+    --page-text: #eee;
+    --link-text: #e1e1e1;
+    --caption-text: #b8b8b8;
+    --frame-border: #666;
+    --nav-background: #242424;
+    --nav-text: #eee;
+    --nav-hover: #383838;
+    --nav-active: #494949;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 20px;
@@ -16,38 +44,72 @@ header h1 {
     margin: 0;
 }
 
+nav {
+    display: flex;
+    align-items: flex-start;
+    background-color: var(--nav-background);
+}
+
 nav ul {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
     list-style-type: none;
     margin: 0;
     padding: 0;
-    background-color: #f1f1f1;
-    overflow: hidden;
-}
-
-nav li {
-    display: inline-block;
 }
 
 nav li a {
     display: block;
-    color: #333;
+    color: var(--nav-text);
     text-align: center;
     padding: 14px 16px;
     text-decoration: none;
 }
 
-nav li a:hover {
-    background-color: #ddd;
+nav li a:hover,
+.theme-toggle:hover {
+    background-color: var(--nav-hover);
 }
 
 /* 開いているタブのスタイル */
 nav li a.active {
-    background-color: #ccc;
+    background-color: var(--nav-active);
+}
+
+.theme-toggle {
+    box-sizing: border-box;
+    flex: none;
+    width: 3.25em;
+    height: 3.25em;
+    padding: 0;
+    border: 1px solid var(--frame-border);
+    border-radius: 0;
+    background-color: var(--nav-background);
+    color: var(--nav-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+}
+
+.theme-toggle span {
+    font-size: 1.25em;
+    line-height: 1;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
 }
 
 main {
     padding: 20px;
-    border: 1px solid #ccc; /* 表示領域を細い線で囲む */
+    border: 1px solid var(--frame-border); /* 表示領域を細い線で囲む */
 }
 
 section {
@@ -55,7 +117,7 @@ section {
 }
 
 a {
-    color: rgb(33, 33, 33);
+    color: var(--link-text);
 }
 
 .profile {
@@ -92,6 +154,6 @@ figure {
 
 figcaption {
     font-size: 0.7em;
-    color: #555;
+    color: var(--caption-text);
     margin-top: 0px; /* 隙間を小さくする */
 }

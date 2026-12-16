@@ -521,6 +521,34 @@
             return authors;
         }
 
+        function getHexagonInfo(entry) {
+            const eprintType = normalizeFieldValue(entry.eprinttype || entry.archiveprefix).toLowerCase();
+            if (eprintType === 'arxiv') {
+                return null;
+            }
+
+            const url = normalizeFieldValue(entry.url);
+            const urlId = /^https?:\/\/(?:www\.)?hexagonmath\.org\/(?:(?:abs|pdf)\/)?(\d{4}\.\d+(?:v\d+)?)(?:\.pdf)?\/?(?:[?#]|$)/i.exec(url)?.[1];
+            const metadata = [
+                entry.howpublished,
+                entry.publisher,
+                entry.journal,
+                entry.number,
+                entry.note
+            ].filter(Boolean);
+            const idMetadata = [entry.eprint, ...metadata, entry.citationkey].filter(Boolean).join(' ');
+            const metadataId = /\bhexagon:\s*([^\s,}]+)/i.exec(idMetadata)?.[1];
+            const namedArchive = metadata.some(field => /^hexagon$|\bhexagon\s+preprint\b/i.test(field));
+            if (eprintType !== 'hexagon' && !urlId && !metadataId && !namedArchive) {
+                return null;
+            }
+
+            const id = (normalizeFieldValue(entry.eprint || entry.number) || urlId || metadataId || '')
+                .replace(/^update:\s*/i, '')
+                .replace(/^hexagon:\s*/i, '');
+            return { label: 'hexagon', id, url };
+        }
+
         function getArxivInfo(entry) {
             const eprinttypeNormalized = normalizeFieldValue(entry.eprinttype || entry.archiveprefix).toLowerCase();
             const url = normalizeFieldValue(entry.url || '');
@@ -533,6 +561,10 @@
                 entry.note,
                 url
             ].filter(Boolean).join(' ');
+
+            if (!/arxiv/i.test(arxivMetadata)) {
+                return null;
+            }
 
             let arxivId = eprint;
             if (!arxivId) {
@@ -549,12 +581,7 @@
             }
             arxivId = arxivId.replace(/^update:\s*/i, '').replace(/^arxiv:\s*/i, '');
 
-            const isArxiv = /arxiv/i.test(arxivMetadata);
-            return {
-                isArxiv,
-                arxivId,
-                url
-            };
+            return { label: 'arXiv', id: arxivId, url };
         }
 
         function formatPages(rawPages) {
@@ -572,6 +599,10 @@
             const cleaned = normalizeFieldValue(name);
             if (!cleaned) {
                 return '';
+            }
+            const literalName = extractBalancedBracedValue(cleaned, 0);
+            if (literalName?.nextIndex === cleaned.length) {
+                return `\\au{${cleaned}}`;
             }
 
             let family = '';
@@ -642,6 +673,7 @@
                     eprinttype: fieldValue('eprinttype'),
                     eprint: fieldValue('eprint') || extractBiberVerbValue(entryText, 'eprint'),
                     archiveprefix: fieldValue('archiveprefix'),
+                    howpublished: fieldValue('howpublished'),
                     note: fieldValue('note')
                 };
             });
@@ -805,6 +837,7 @@
                     eprinttype: fieldValue('eprinttype'),
                     eprint: fieldValue('eprint'),
                     archiveprefix: fieldValue('archiveprefix'),
+                    howpublished: fieldValue('howpublished'),
                     note: fieldValue('note')
                 });
 
@@ -1127,6 +1160,7 @@
                     eprinttype: normalizeFieldValue(fields.eprinttype || ''),
                     eprint: normalizeFieldValue(fields.eprint || ''),
                     archiveprefix: normalizeFieldValue(fields.archiveprefix || ''),
+                    howpublished: normalizeFieldValue(fields.howpublished || ''),
                     note: normalizeFieldValue(fields.note || '')
                 });
 
@@ -1168,7 +1202,7 @@
             const booktitleInfo = entry.booktitle ? `\\bt{${entry.booktitle}}` : '';
             const editionInfo = entry.edition ? `\\ed{${entry.edition}}` : '';
             const urlInfo = entry.url ? `\\url{${entry.url}}` : '';
-            const arxivInfo = getArxivInfo(entry);
+            const preprint = getHexagonInfo(entry) || getArxivInfo(entry);
 
             let bibitem = `\\bibitem[${label}]{${citationkey}}\n{${authors}}, ${title}`;
 
@@ -1187,7 +1221,7 @@
                 if (publisherInfo) {
                     bibitem += ` ${publisherInfo}`;
                 }
-            } else if (entryType === 'article' && !arxivInfo.isArxiv) {
+            } else if (entryType === 'article' && !preprint) {
                 if (journal) {
                     bibitem += `, ${journal}`;
                 }
@@ -1244,15 +1278,14 @@
                 if (pagesInfo) {
                     bibitem += `, ${pagesInfo}`;
                 }
-            } else if (arxivInfo.isArxiv) {
+            } else if (preprint) {
                 bibitem += ', preprint,';
                 if (yearInfo) {
                     bibitem += ` ${yearInfo}.`;
                 }
-                if (arxivInfo.arxivId && arxivInfo.url) {
-                    bibitem += ` arXiv:\\arxiv{\\href{${arxivInfo.url}}{${arxivInfo.arxivId}}}`;
-                } else if (arxivInfo.arxivId) {
-                    bibitem += ` arXiv:\\arxiv{${arxivInfo.arxivId}}`;
+                if (preprint.id) {
+                    const id = preprint.url ? `\\href{${preprint.url}}{${preprint.id}}` : preprint.id;
+                    bibitem += ` ${preprint.label}:\\arxiv{${id}}`;
                 }
             } else if (entryType === 'misc') {
                 if (yearInfo) {
